@@ -1,25 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --header-color: #2e336995;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0c0b1a;
-    --foreground: #ededed;
-  }
+  --light-color: #f0f0f0;
+  --dark-color: #101010;
+  --hover-color: #009625;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--light-color);
+  color: var(--dark-color);
   font-family: var(--font-montserrat), sans-serif;
 }

@@ -7,11 +7,15 @@ import { siteConfig } from "../config/site.config";
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: siteConfig.title,
-  description: siteConfig.description,
+  title: {
+    template: `%s - Greate Food`,
+    default: "Greate Food",
+  },
+  description: siteConfig.homePage.description,
 };
 
 export default function RootLayout({
@@ -23,11 +27,11 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${montserrat.variable} antialiased`}>
         <Header />
-        <main className="pt-23 w-[65vw] max-w-[1240px] mx-auto h-screen flex flex-col justify-start items-center">
+        <main className="pt-30 pb-15 w-[65vw] max-w-7xl mx-auto min-h-screen">
           {children}
         </main>
-        <footer className="text-center bg-(--header-color) fixed bottom-0 w-screen">
-          <p>{siteConfig.description}</p>
+        <footer className="text-center text-(--light-color) bg-(--dark-color) fixed bottom-0 w-screen">
+          <p>{siteConfig.homePage.description}</p>
         </footer>
       </body>
     </html>

@@ -1,7 +1,16 @@
+import Title from "@/src/components/common/title";
+import { siteConfig } from "@/src/config/site.config";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: siteConfig.ingredientsPage.title,
+  description: siteConfig.ingredientsPage.description,
+};
+
 function IngredientsPage() {
   return (
     <div>
-      <h1>Ингредиенты</h1>
+      <Title>{siteConfig.ingredientsPage.title}</Title>
     </div>
   );
 }
