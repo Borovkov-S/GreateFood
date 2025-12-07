@@ -12,7 +12,7 @@ function RecipeCard({
 }: RecipeCardProps) {
   return (
     <li className=" border rounded-xl max-w-70 overflow-hidden shadow-2xl hover:shadow-gray-500">
-      <Link href={LINKS.RECIPE(id)}>
+      <Link href={LINKS.RECIPE(String(id))}>
         <Image
           src={image}
           alt="Картинка"

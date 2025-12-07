@@ -1,4 +1,4 @@
 export interface Step {
-  step: number;
+  step: string;
   instruction: string;
 }

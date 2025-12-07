@@ -1,8 +1,6 @@
-import { StaticImageData } from "next/image";
-
 export default interface RecipeCardProps {
-  id: string;
-  image: string | StaticImageData;
+  id: number;
+  image: string;
   title: string;
   cookingTime: string;
   calories: string;

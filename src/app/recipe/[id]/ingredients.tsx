@@ -1,7 +1,7 @@
 function Ingredients({
   ingredients,
 }: {
-  ingredients: { [key: string]: string };
+  ingredients: string[];
 }) {
   const amounOfColumns =
     Object.keys(ingredients).length > 8
@@ -12,9 +12,9 @@ function Ingredients({
 
   return (
     <ul className={`columns-${amounOfColumns}`}>
-      {Object.keys(ingredients).map((ingredient, i) => (
+      {ingredients.map((ingredient, i) => (
         <li key={i} className="">
-          {ingredient} - {ingredients[ingredient]}
+          {ingredient}
         </li>
       ))}
     </ul>

@@ -2,7 +2,7 @@ import { create } from "zustand";
 import Recipe from "../shared/types/recipe.interface ";
 
 const initialState: Recipe = {
-  id: "",
+  id: 0,
   cookingTime: "",
   image: "",
   ingredients: [],

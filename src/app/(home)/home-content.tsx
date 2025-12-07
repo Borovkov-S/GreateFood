@@ -1,16 +1,24 @@
 "use client";
 
-import { RECIPES } from "@/src/shared/data/recipes.data";
 import Button from "@/src/components/common/button";
 import Title from "@/src/components/common/title";
 import RecipeCard from "./recipe-card";
 import { useUserStore } from "@/src/store/use-user-store";
 import { useRouter } from "next/navigation";
 import { LINKS } from "@/src/config/site.config";
+import { useEffect } from "react";
+import { UseRecipesStore } from "@/src/store/use-recipes-store";
+import Image from "next/image";
 
 function HomeContent() {
   const isUser = useUserStore((state) => state.email);
   const router = useRouter();
+  const fetchRecipe = UseRecipesStore((state) => state.fetchData);
+  const recipes = UseRecipesStore((state) => state.recipes);
+
+  useEffect(() => {
+    fetchRecipe();
+  }, [fetchRecipe]);
 
   return (
     <div className="space-y-10">
@@ -27,14 +35,14 @@ function HomeContent() {
         )}
       </div>
       <ul>
-        {RECIPES.map(({ id, image, title, cookingTime, nutritionalValues }) => {
+        {recipes.map(({ id, image, title, cookingTime, nutritionalValues }) => {
           return (
             <RecipeCard
               id={id}
               image={image}
               title={title}
               cookingTime={cookingTime}
-              calories={nutritionalValues.calories}
+              calories={nutritionalValues!.calories}
               key={id}
             />
           );
