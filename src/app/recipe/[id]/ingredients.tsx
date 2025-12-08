@@ -1,17 +1,9 @@
-function Ingredients({
-  ingredients,
-}: {
-  ingredients: string[];
-}) {
-  const amounOfColumns =
-    Object.keys(ingredients).length > 8
-      ? "2"
-      : Object.keys(ingredients).length > 16
-      ? "3"
-      : 1;
+function Ingredients({ ingredients }: { ingredients: string[] }) {
+  const amountOfColumns =
+    ingredients.length > 8 ? "2" : ingredients.length > 16 ? "3" : 1;
 
   return (
-    <ul className={`columns-${amounOfColumns}`}>
+    <ul className={`columns-${amountOfColumns}`}>
       {ingredients.map((ingredient, i) => (
         <li key={i} className="">
           {ingredient}

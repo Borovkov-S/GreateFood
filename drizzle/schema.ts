@@ -11,9 +11,10 @@ import {
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   email: text("email").notNull().unique(),
-  nickname: text("nickname"),
+  nickname: text("nickname").unique(),
   password: text("password").notNull(),
   createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 export const recipes = pgTable("recipes", {
@@ -36,6 +37,7 @@ export const recipes = pgTable("recipes", {
   >(),
   userId: integer("user_id").references(() => users.id),
   createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 export type User = typeof users.$inferInsert;

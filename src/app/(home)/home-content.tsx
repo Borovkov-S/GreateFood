@@ -7,14 +7,14 @@ import { useUserStore } from "@/src/store/use-user-store";
 import { useRouter } from "next/navigation";
 import { LINKS } from "@/src/config/site.config";
 import { useEffect } from "react";
-import { UseRecipesStore } from "@/src/store/use-recipes-store";
+import { useRecipesStore } from "@/src/store/use-recipes-store";
 import Image from "next/image";
 
 function HomeContent() {
   const isUser = useUserStore((state) => state.email);
   const router = useRouter();
-  const fetchRecipe = UseRecipesStore((state) => state.fetchData);
-  const recipes = UseRecipesStore((state) => state.recipes);
+  const fetchRecipe = useRecipesStore((state) => state.fetchData);
+  const recipes = useRecipesStore((state) => state.recipes);
 
   useEffect(() => {
     fetchRecipe();

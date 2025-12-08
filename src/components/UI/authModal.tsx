@@ -12,9 +12,7 @@ import Button from "../common/button";
 import Input from "../common/input";
 import { ErrorMessage } from "../common/error-message";
 import { authFormValidate } from "@/src/utils/authFormValidate";
-import { User } from "@/src/shared/types/user.interface";
 import { useUserStore } from "@/src/store/use-user-store";
-import { useUsersStore } from "@/src/store/use-users-store";
 
 interface AuthModalProps {
   setModalIsOpen: Dispatch<SetStateAction<boolean>>;
@@ -36,9 +34,8 @@ function AuthModal({ setModalIsOpen, styles }: AuthModalProps) {
     confirmPassword: "",
   });
 
-  const { setUser } = useUserStore();
-  const register = useUsersStore((state) => state.register);
-  const users = useUsersStore((state) => state.users);
+  const getUser = useUserStore((state) => state.getUser);
+  const registrationUser = useUserStore((state) => state.registrationUser);
 
   //закрытие модалки при клике на оверлей
   useEffect(() => {
@@ -78,26 +75,8 @@ function AuthModal({ setModalIsOpen, styles }: AuthModalProps) {
       return;
     }
 
-    const foundUser = users.find((u) => u.email === formData.email);
-
-    if (foundUser) {
-      if (foundUser.password === formData.password) {
-        setUser(foundUser);
-        setModalIsOpen(false);
-        console.log(foundUser);
-      } else {
-        setformErrors((prev) => ({
-          ...prev,
-          password: "Неверный пароль",
-        }));
-        return;
-      }
-    } else {
-      setformErrors((prev) => ({
-        ...prev,
-        email: "Пользователь не найден",
-      }));
-    }
+    getUser(email, password);
+    setModalIsOpen(false);
   };
 
   const onRegisterSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -117,15 +96,7 @@ function AuthModal({ setModalIsOpen, styles }: AuthModalProps) {
       return;
     }
 
-    const newUser: User = {
-      id: String(Math.random()).slice(2, 6),
-      email: formData.email,
-      password: formData.password,
-      login: "",
-    };
-
-    register(newUser);
-    setUser(newUser);
+    registrationUser(email, password);
     setModalIsOpen(false);
   };
 

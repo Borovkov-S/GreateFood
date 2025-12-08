@@ -6,7 +6,7 @@ type RecipeState = {
   fetchData: () => void;
 };
 
-export const UseRecipesStore = create<RecipeState>((set) => ({
+export const useRecipesStore = create<RecipeState>((set) => ({
   recipes: [],
   fetchData: async () => {
     try {

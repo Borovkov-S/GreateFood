@@ -7,7 +7,7 @@ interface RecipeState {
   fetchData: (id: string) => void;
 }
 
-export const UseRecipeStore = create<RecipeState>((set) => ({
+export const useRecipeStore = create<RecipeState>((set) => ({
   isLoading: true,
   recipe: null,
   fetchData: async (id) => {

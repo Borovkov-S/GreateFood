@@ -7,16 +7,16 @@ import { useRouter } from "next/navigation";
 import Ingredients from "./ingredients";
 import NutritionalsBlock from "./nutritionals-block";
 import StepsBlock from "./steps-block";
-import { useEffect, useLayoutEffect } from "react";
-import { UseRecipeStore } from "@/src/store/use-recipe-store";
+import { useLayoutEffect } from "react";
+import { useRecipeStore } from "@/src/store/use-recipe-store";
 
 function RecipePage() {
   const params = useParams();
   const router = useRouter();
   const id = params.id as string;
-  const fetchRecipe = UseRecipeStore((state) => state.fetchData);
-  const currentRecipe = UseRecipeStore((state) => state.recipe);
-  const isLoading = UseRecipeStore((state) => state.isLoading);
+  const fetchRecipe = useRecipeStore((state) => state.fetchData);
+  const currentRecipe = useRecipeStore((state) => state.recipe);
+  const isLoading = useRecipeStore((state) => state.isLoading);
 
   useLayoutEffect(() => {
     fetchRecipe(id);
@@ -25,8 +25,6 @@ function RecipePage() {
   if (isLoading) {
     return;
   }
-
-  console.log(currentRecipe);
 
   if (currentRecipe) {
     return (

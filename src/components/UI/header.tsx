@@ -14,10 +14,10 @@ import { useShallow } from "zustand/shallow";
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const { email, login, id } = useUserStore(
+  const { email, nickname, id } = useUserStore(
     useShallow((state) => ({
       email: state.email,
-      login: state.login,
+      nickname: state.nickname,
       id: state.id,
     }))
   );
@@ -56,14 +56,14 @@ export function Header() {
         type="button"
         styles="ml-auto"
         onClick={() => {
-          if (!email && !login) {
+          if (!email && !nickname) {
             setModalIsOpen(true);
           } else {
             router.push(LINKS.PROFILE(id));
           }
         }}
       >
-        {login ? login : email ? email : "Войти"}
+        {nickname ? nickname : email ? email : "Войти"}
       </Button>
       {modalIsOpen && (
         <AuthModal

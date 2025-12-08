@@ -1,5 +1,3 @@
-import { USERS } from "../shared/data/users.data";
-
 interface Props {
   email: string;
   password: string;
@@ -40,11 +38,11 @@ export function authFormValidate({
     errors.confirmPassword = "Пароли не совпадают";
   }
 
-  const hasUser = USERS.find((u) => u.email === email);
+  // const hasUser = USERS.find((u) => u.email === email);
 
-  if (isRegistrationForm && hasUser) {
-    errors.email = "Пользователь с такой почтой уже зарегистрирован";
-  }
+  // if (isRegistrationForm && hasUser) {
+  //   errors.email = "Пользователь с такой почтой уже зарегистрирован";
+  // }
 
   return errors;
 }
